@@ -1,476 +1,1186 @@
-!DO<CTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚡ WEB DEV PORTFOLIO :: Y2K EDITION ⚡</title>
-    <!-- Google Fonts for Y2K & Retro Pixel Vibes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --neon-pink: #ff007f;
-            --neon-cyan: #00f0ff;
-            --neon-purple: #8a2be2;
-            --neon-green: #39ff14;
-            --neon-yellow: #ffee00;
-            --dark-bg: #0b0718;
-            --card-bg: rgba(22, 11, 44, 0.75);
-            --locked-bg: rgba(40, 40, 50, 0.6);
-            --border-chrome: linear-gradient(135deg, #ffffff, #8a8a8a, #ffffff, #4a4a4a);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>⚡ WEB DEV PORTFOLIO :: Y2K & MARIO PICK ⚡</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Y2K + 復古點陣字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Noto Sans TC', 'VT323', sans-serif;
-            user-select: none;
-        }
+  <style>
+    :root {
+      /* Y2K 變數 */
+      --neon-pink: #ff007f;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #8a2be2;
+      --neon-green: #39ff14;
+      --neon-yellow: #ffee00;
+      --dark-bg: #0b0718;
+      --card-bg: rgba(22, 11, 44, 0.75);
+      --locked-bg: rgba(40, 40, 50, 0.6);
 
-        body {
-            background-color: var(--dark-bg);
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(255, 0, 127, 0.25) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(0, 240, 255, 0.25) 0%, transparent 40%),
-                linear-gradient(0deg, rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
-            color: #fff;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            position: relative;
-            overflow-x: hidden;
-        }
+      /* 馬力歐變數 */
+      --mario-sky: #5c94fc;
+      --mario-red: #e52521;
+      --mario-green: #43b047;
+      --mario-yellow: #fbd000;
+      --mario-brick: #c84c0c;
+    }
 
-        /* Y2K Overlay CRT Effect */
-        body::before {
-            content: " ";
-            display: block;
-            position: fixed;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-            z-index: 100;
-            background-size: 100% 3px, 6px 100%;
-            pointer-events: none;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        .wrapper {
-            max-width: 960px;
-            width: 100%;
-            background: var(--card-bg);
-            border: 3px solid var(--neon-cyan);
-            border-radius: 20px;
-            box-shadow: 
-                0 0 15px rgba(0, 240, 255, 0.4),
-                inset 0 0 15px rgba(255, 0, 127, 0.3),
-                0 10px 30px rgba(0,0,0,0.8);
-            backdrop-filter: blur(10px);
-            padding: 35px 25px;
-            position: relative;
-            z-index: 10;
-        }
+    /* ==========================================
+       模式 A：Y2K 作品集主選單背景與樣式
+       ========================================== */
+    body.mode-y2k {
+      background-color: var(--dark-bg);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(255, 0, 127, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 240, 255, 0.25) 0%, transparent 40%),
+        linear-gradient(0deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+      color: #fff;
+      font-family: 'Noto Sans TC', 'VT323', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+      user-select: none;
+    }
 
-        /* Cyber Window Top Bar */
-        .window-bar {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 28px;
-            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
-            border-top-left-radius: 16px;
-            border-top-right-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 12px;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 10px;
-            letter-spacing: 1px;
-        }
+    body.mode-y2k::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+      z-index: 100;
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+    }
 
-        .window-controls {
-            display: flex;
-            gap: 6px;
-        }
+    .y2k-wrapper {
+      max-width: 960px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 3px solid var(--neon-cyan);
+      border-radius: 20px;
+      box-shadow: 
+        0 0 15px rgba(0, 240, 255, 0.4),
+        inset 0 0 15px rgba(255, 0, 127, 0.3),
+        0 10px 30px rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      padding: 35px 25px;
+      position: relative;
+      z-index: 10;
+    }
 
-        .win-btn {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-            border: 1px solid rgba(0,0,0,0.3);
-        }
-        .btn-close { background: #ff5f56; }
-        .btn-min { background: #ffbd2e; }
-        .btn-max { background: #27c93f; }
+    .window-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 28px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
 
-        /* Profile Section */
-        .profile-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            margin-top: 15px;
-            margin-bottom: 35px;
-        }
+    .window-controls { display: flex; gap: 6px; }
+    .win-btn { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.3); }
+    .btn-close { background: #ff5f56; }
+    .btn-min { background: #ffbd2e; }
+    .btn-max { background: #27c93f; }
 
-        .avatar-container {
-            position: relative;
-            width: 120px;
-            height: 120px;
-            margin-bottom: 15px;
-        }
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 15px;
+      margin-bottom: 35px;
+    }
 
-        .avatar-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #fff;
-            box-shadow: 
-                0 0 0 4px var(--neon-pink),
-                0 0 20px var(--neon-pink);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
+    .avatar-container { position: relative; width: 120px; height: 120px; margin-bottom: 15px; }
+    .avatar-img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 4px var(--neon-pink), 0 0 20px var(--neon-pink);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .avatar-container:hover .avatar-img {
+      transform: scale(1.08) rotate(3deg);
+      box-shadow: 0 0 0 4px var(--neon-cyan), 0 0 25px var(--neon-cyan);
+    }
 
-        .avatar-container:hover .avatar-img {
-            transform: scale(1.08) rotate(3deg);
-            box-shadow: 
-                0 0 0 4px var(--neon-cyan),
-                0 0 25px var(--neon-cyan);
-        }
+    .status-badge {
+      position: absolute;
+      bottom: -5px;
+      background: var(--neon-yellow);
+      color: #000;
+      font-weight: 900;
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 12px;
+      border: 2px solid #000;
+      font-family: 'Press Start 2P', cursive;
+      box-shadow: 2px 2px 0px #000;
+      animation: pulse 1.5s infinite alternate;
+    }
+    @keyframes pulse { 0% { transform: scale(0.95); } 100% { transform: scale(1.05); } }
 
-        .status-badge {
-            position: absolute;
-            bottom: -5px;
-            background: var(--neon-yellow);
-            color: #000;
-            font-weight: 900;
-            font-size: 11px;
-            padding: 2px 10px;
-            border-radius: 12px;
-            border: 2px solid #000;
-            font-family: 'Press Start 2P', cursive;
-            box-shadow: 2px 2px 0px #000;
-            animation: pulse 1.5s infinite alternate;
-        }
+    .user-name {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #fff, var(--neon-cyan), var(--neon-pink), #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    @keyframes shine { to { background-position: 200% center; } }
 
-        @keyframes pulse {
-            0% { transform: scale(0.95); }
-            100% { transform: scale(1.05); }
-        }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--neon-cyan);
+      font-family: 'VT323', monospace;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px rgba(0,240,255,0.6);
+    }
 
-        .user-name {
-            font-size: 2rem;
-            font-weight: 900;
-            background: linear-gradient(90deg, #fff, var(--neon-cyan), var(--neon-pink), #fff);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 4s linear infinite;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-        }
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
 
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
+    .mission-btn {
+      position: relative;
+      aspect-ratio: 2.2 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden;
+      border: 2px solid transparent;
+    }
 
-        .subtitle {
-            font-size: 1.1rem;
-            color: var(--neon-cyan);
-            font-family: 'VT323', monospace;
-            letter-spacing: 2px;
-            text-shadow: 0 0 8px rgba(0,240,255,0.6);
-        }
+    .mission-btn.unlocked {
+      background: linear-gradient(135deg, rgba(255, 0, 127, 0.2), rgba(0, 240, 255, 0.2));
+      border-color: var(--neon-cyan);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(0, 240, 255, 0.3);
+      cursor: pointer;
+    }
+    .mission-btn.unlocked::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transform: rotate(45deg);
+      transition: 0.5s;
+    }
+    .mission-btn.unlocked:hover::before { left: 100%; }
+    .mission-btn.unlocked:hover {
+      transform: translateY(-5px) scale(1.03);
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 20px rgba(255, 0, 127, 0.6), inset 0 0 15px rgba(255, 0, 127, 0.5);
+      background: linear-gradient(135deg, rgba(255, 0, 127, 0.4), rgba(0, 240, 255, 0.4));
+    }
+    .mission-btn.unlocked:active { transform: translateY(-1px) scale(0.98); }
 
-        .missions-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            width: 100%;
-        }
+    /* 第六關特別高亮標籤 */
+    .mission-btn.stage-new {
+      border-color: var(--neon-yellow);
+      box-shadow: 0 0 15px rgba(255, 238, 0, 0.45), inset 0 0 10px rgba(255, 238, 0, 0.25);
+    }
 
-        /* Button Base Styles */
-        .mission-btn {
-            position: relative;
-            aspect-ratio: 2.2 / 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-decoration: none;
-            border-radius: 12px;
-            padding: 10px;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            overflow: hidden;
-            border: 2px solid transparent;
-        }
+    .mission-btn.locked {
+      background: var(--locked-bg);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.35);
+      cursor: not-allowed;
+      opacity: 0.65;
+      filter: grayscale(80%);
+    }
+    .mission-btn.locked:hover {
+      animation: shake 0.4s ease-in-out;
+      border-color: rgba(255, 0, 0, 0.4);
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
 
-        /* Active / Unlocked Button Style */
-        .mission-btn.unlocked {
-            background: linear-gradient(135deg, rgba(255, 0, 127, 0.2), rgba(0, 240, 255, 0.2));
-            border-color: var(--neon-cyan);
-            box-shadow: 
-                0 4px 10px rgba(0, 0, 0, 0.3),
-                inset 0 0 10px rgba(0, 240, 255, 0.3);
-            cursor: pointer;
-        }
+    .badge-stage { font-family: 'VT323', monospace; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 4px; text-transform: uppercase; }
+    .unlocked .badge-stage { color: var(--neon-yellow); text-shadow: 0 0 5px rgba(255, 238, 0, 0.7); }
+    .locked .badge-stage { color: #888; }
+    .mission-title { font-size: 0.95rem; font-weight: 700; text-align: center; line-height: 1.2; word-break: break-word; }
+    .unlocked .mission-title { color: #ffffff; text-shadow: 0 0 8px rgba(255, 255, 255, 0.8); }
+    .lock-icon { font-size: 1.1rem; margin-bottom: 2px; }
 
-        .mission-btn.unlocked::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                45deg, 
-                transparent, 
-                rgba(255, 255, 255, 0.15), 
-                transparent
-            );
-            transform: rotate(45deg);
-            transition: 0.5s;
-        }
+    @media (max-width: 850px) { .missions-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) {
+      .y2k-wrapper { padding: 25px 15px; }
+      .user-name { font-size: 1.5rem; }
+      .missions-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .mission-btn { aspect-ratio: 2 / 1; padding: 8px; }
+      .mission-title { font-size: 0.85rem; }
+    }
+    @media (max-width: 360px) { .missions-grid { grid-template-columns: 1fr; } }
 
-        .mission-btn.unlocked:hover::before {
-            left: 100%;
-        }
+    /* ==========================================
+       模式 B：Week 6 馬力歐拍照二選一投票器樣式
+       ========================================== */
+    body.mode-mario {
+      background-color: var(--mario-sky);
+      font-family: 'DotGothic16', 'Press Start 2P', monospace;
+      color: #111;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0;
+      margin: 0;
+      background-image: 
+        radial-gradient(circle at 15% 18%, #ffffff 22px, transparent 23px),
+        radial-gradient(circle at 19% 16%, #ffffff 28px, transparent 29px),
+        radial-gradient(circle at 23% 18%, #ffffff 22px, transparent 23px),
+        radial-gradient(circle at 78% 12%, #ffffff 20px, transparent 21px),
+        radial-gradient(circle at 82% 10%, #ffffff 26px, transparent 27px),
+        radial-gradient(circle at 86% 12%, #ffffff 20px, transparent 21px);
+      background-repeat: no-repeat;
+    }
 
-        .mission-btn.unlocked:hover {
-            transform: translateY(-5px) scale(1.03);
-            border-color: var(--neon-pink);
-            box-shadow: 
-                0 0 20px rgba(255, 0, 127, 0.6),
-                inset 0 0 15px rgba(255, 0, 127, 0.5);
-            background: linear-gradient(135deg, rgba(255, 0, 127, 0.4), rgba(0, 240, 255, 0.4));
-        }
+    .font-pixel-en { font-family: 'Press Start 2P', monospace; }
 
-        .mission-btn.unlocked:active {
-            transform: translateY(-1px) scale(0.98);
-        }
+    .mario-box {
+      background: #ffffff;
+      border: 4px solid #000000;
+      box-shadow: 6px 6px 0px #000000;
+    }
 
-        /* Locked Button Style */
-        .mission-btn.locked {
-            background: var(--locked-bg);
-            border-color: rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.35);
-            cursor: not-allowed;
-            opacity: 0.65;
-            filter: grayscale(80%);
-        }
+    .mario-card-a {
+      background: #fff5f5;
+      border: 4px solid #000000;
+      box-shadow: 6px 6px 0px #991b1b;
+    }
 
-        .mission-btn.locked:hover {
-            animation: shake 0.4s ease-in-out;
-            border-color: rgba(255, 0, 0, 0.4);
-            box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
-        }
+    .mario-card-b {
+      background: #f0fdf4;
+      border: 4px solid #000000;
+      box-shadow: 6px 6px 0px #166534;
+    }
 
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-4px); }
-            40%, 80% { transform: translateX(4px); }
-        }
+    .question-block {
+      background-color: var(--mario-yellow);
+      border: 4px solid #000000;
+      box-shadow: inset -4px -4px 0px #d97706, inset 4px 4px 0px #fef08a;
+      position: relative;
+      transition: transform 0.1s;
+    }
+    .question-block:active { transform: translateY(-6px); }
+    .question-block::before, .question-block::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #78350f;
+      top: 6px;
+    }
+    .question-block::before { left: 6px; }
+    .question-block::after { right: 6px; }
 
-        /* Card Content Inner Styling */
-        .badge-stage {
-            font-family: 'VT323', monospace;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-        }
+    .mario-btn {
+      border: 4px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      transition: all 0.08s ease;
+      cursor: pointer;
+    }
+    .mario-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #000000;
+    }
+    .mario-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+    .mario-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .unlocked .badge-stage {
-            color: var(--neon-yellow);
-            text-shadow: 0 0 5px rgba(255, 238, 0, 0.7);
-        }
+    .btn-red { background-color: var(--mario-red); color: #fff; }
+    .btn-green { background-color: var(--mario-green); color: #fff; }
+    .btn-yellow { background-color: var(--mario-yellow); color: #000; }
 
-        .locked .badge-stage {
-            color: #888;
-        }
+    .brick-floor {
+      height: 44px;
+      width: 100%;
+      background-color: var(--mario-brick);
+      border-top: 4px solid #000;
+      background-image: 
+        linear-gradient(335deg, rgba(0,0,0,0.25) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(0,0,0,0.25) 23px, transparent 23px),
+        linear-gradient(335deg, rgba(0,0,0,0.25) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(0,0,0,0.25) 23px, transparent 23px);
+      background-size: 58px 44px;
+      background-position: 0px 2px, 4px 22px, 29px 22px, 34px 2px;
+    }
 
-        .mission-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-align: center;
-            line-height: 1.2;
-            word-break: break-word;
-        }
-
-        .unlocked .mission-title {
-            color: #ffffff;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
-        }
-
-        .lock-icon {
-            font-size: 1.1rem;
-            margin-bottom: 2px;
-        }
-
-        @media (max-width: 850px) {
-            .missions-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .wrapper {
-                padding: 25px 15px;
-            }
-
-            .user-name {
-                font-size: 1.5rem;
-            }
-
-            .missions-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-
-            .mission-btn {
-                aspect-ratio: 2 / 1;
-                padding: 8px;
-            }
-
-            .mission-title {
-                font-size: 0.85rem;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .missions-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    @keyframes coinBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .coin-anim { display: inline-block; animation: coinBounce 0.8s infinite ease-in-out; }
+    input[type="file"] { display: none; }
+  </style>
 </head>
-<body>
+<body class="mode-y2k">
 
-    <div class="wrapper">
-        <!-- Retro Cyber Window Bar -->
-        <div class="window-bar">
-            <span>PORTFOLIO_SYSTEM.EXE</span>
-            <div class="window-controls">
-                <span class="win-btn btn-min"></span>
-                <span class="win-btn btn-max"></span>
-                <span class="win-btn btn-close"></span>
-            </div>
-        </div>
-
-        <!-- Profile Section -->
-        <div class="profile-section">
-            <div class="avatar-container">
-                <!-- Preset Avatar Placeholder with Y2K Style -->
-                <img class="avatar-img" src="https://placehold.co/200x200/160b2c/00f0ff?text=Y2K+AVATAR" alt="Profile Avatar" onerror="this.src='https://placehold.co/200x200/ff007f/ffffff?text=USER'">
-                <div class="status-badge">LVL.99</div>
-            </div>
-            <h1 class="user-name">網頁程式設計作品集</h1>
-            <p class="subtitle">► SELECT STAGE TO START MISSION ◄</p>
-        </div>
-
-        <div class="missions-grid">
-            <!-- Unlocked Missions -->
-            <a href="w1/index.html" class="mission-btn unlocked">
-                <span class="badge-stage">STAGE 01</span>
-                <span class="mission-title">Week 1 - 數位名片</span>
-            </a>
-
-            <a href="w2/index.html" class="mission-btn unlocked">
-                <span class="badge-stage">STAGE 02</span>
-                <span class="mission-title">Week 2 - 今天吃甚麼?</span>
-            </a>
-
-             <a href="w3/index.html" class="mission-btn unlocked">
-                <span class="badge-stage">STAGE 03</span>
-                <span class="mission-title">Week 3 - 迷因圖產生器</span>
-            </a>
-
-            <a href="w4/index.html" class="mission-btn unlocked">
-                <span class="badge-stage">STAGE 04</span>
-                <span class="mission-title">Week 4 - 敲敲話</span>
-            </a>
-
-            <a href="w5/index.html" class="mission-btn unlocked">
-                 <span class="badge-stage">STAGE 05</span>
-                 <span class="mission-title">Week 5 - 雲端心電感應</span>
-            </a>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 06</span>
-                <span class="mission-title">Week 6 - 未解鎖</span>
-            </div>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 07</span>
-                <span class="mission-title">Week 7 - 未解鎖</span>
-            </div>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 08</span>
-                <span class="mission-title">Week 8 - 未解鎖</span>
-            </div>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 09</span>
-                <span class="mission-title">Week 9 - 未解鎖</span>
-            </div>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 10</span>
-                <span class="mission-title">Week 10 - 未解鎖</span>
-            </div>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 11</span>
-                <span class="mission-title">Week 11 - 未解鎖</span>
-            </div>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 12</span>
-                <span class="mission-title">Week 12 - 未解鎖</span>
-            </div>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 13</span>
-                <span class="mission-title">Week 13 - 未解鎖</span>
-            </div>
-             <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 14</span>
-                <span class="mission-title">Week 14 - 未解鎖</span>
-            </div>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 15</span>
-                <span class="mission-title">Week 15 - 未解鎖</span>
-            </div>
-
-            <div class="mission-btn locked">
-                <span class="lock-icon">🔒</span>
-                <span class="badge-stage">STAGE 16</span>
-                <span class="mission-title">Week 16 - 未解鎖</span>
-            </div>
-        </div>
+  <!-- =========================================================
+       畫面區塊 1：Y2K 網頁程式設計作品集主選單
+       ========================================================= -->
+  <div id="portfolio-home" class="y2k-wrapper">
+    <!-- Retro Cyber Window Bar -->
+    <div class="window-bar">
+      <span>PORTFOLIO_SYSTEM.EXE</span>
+      <div class="window-controls">
+        <span class="win-btn btn-min"></span>
+        <span class="win-btn btn-max"></span>
+        <span class="win-btn btn-close"></span>
+      </div>
     </div>
 
+    <!-- Profile Section -->
+    <div class="profile-section">
+      <div class="avatar-container">
+        <img class="avatar-img" src="https://placehold.co/200x200/160b2c/00f0ff?text=Y2K+AVATAR" alt="Profile Avatar" onerror="this.src='https://placehold.co/200x200/ff007f/ffffff?text=USER'">
+        <div class="status-badge">LVL.99</div>
+      </div>
+      <h1 class="user-name">網頁程式設計作品集</h1>
+      <p class="subtitle">► SELECT STAGE TO START MISSION ◄</p>
+    </div>
+
+    <!-- Missions Grid (STAGE 01 ~ 06 已解鎖) -->
+    <div class="missions-grid">
+      <a href="w1/index.html" class="mission-btn unlocked">
+        <span class="badge-stage">STAGE 01</span>
+        <span class="mission-title">Week 1 - 數位名片</span>
+      </a>
+
+      <a href="w2/index.html" class="mission-btn unlocked">
+        <span class="badge-stage">STAGE 02</span>
+        <span class="mission-title">Week 2 - 今天吃甚麼?</span>
+      </a>
+
+      <a href="w3/index.html" class="mission-btn unlocked">
+        <span class="badge-stage">STAGE 03</span>
+        <span class="mission-title">Week 3 - 迷因圖產生器</span>
+      </a>
+
+      <a href="w4/index.html" class="mission-btn unlocked">
+        <span class="badge-stage">STAGE 04</span>
+        <span class="mission-title">Week 4 - 敲敲話</span>
+      </a>
+
+      <a href="w5/index.html" class="mission-btn unlocked">
+        <span class="badge-stage">STAGE 05</span>
+        <span class="mission-title">Week 5 - 雲端心電感應</span>
+      </a>
+
+      <!-- 已解鎖第六關：點擊直接啟動馬力歐拍照二選一投票器 -->
+      <button type="button" onclick="enterStage6()" class="mission-btn unlocked stage-new">
+        <span class="badge-stage">★ STAGE 06 NEW ★</span>
+        <span class="mission-title">Week 6 - 拍照二選一投票器</span>
+      </button>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 07</span>
+        <span class="mission-title">Week 7 - 未解鎖</span>
+      </div>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 08</span>
+        <span class="mission-title">Week 8 - 未解鎖</span>
+      </div>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 09</span>
+        <span class="mission-title">Week 9 - 未解鎖</span>
+      </div>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 10</span>
+        <span class="mission-title">Week 10 - 未解鎖</span>
+      </div>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 11</span>
+        <span class="mission-title">Week 11 - 未解鎖</span>
+      </div>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 12</span>
+        <span class="mission-title">Week 12 - 未解鎖</span>
+      </div>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 13</span>
+        <span class="mission-title">Week 13 - 未解鎖</span>
+      </div>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 14</span>
+        <span class="mission-title">Week 14 - 未解鎖</span>
+      </div>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 15</span>
+        <span class="mission-title">Week 15 - 未解鎖</span>
+      </div>
+
+      <div class="mission-btn locked">
+        <span class="lock-icon">🔒</span>
+        <span class="badge-stage">STAGE 16</span>
+        <span class="mission-title">Week 16 - 未解鎖</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       畫面區塊 2：STAGE 06 馬力歐拍照二選一投票器
+       ========================================================= -->
+  <div id="stage6-app" class="hidden w-full min-h-screen flex flex-col justify-between">
+    
+    <!-- 頂部 HUD 狀態列 -->
+    <header class="w-full max-w-2xl mx-auto pt-4 px-4 select-none">
+      <div class="flex justify-between items-start text-white drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">
+        <div>
+          <div class="font-pixel-en text-xs sm:text-sm tracking-wider">MARIO PICK</div>
+          <div id="hud-poll-id" class="font-pixel-en text-xs text-yellow-300 mt-1">WORLD 1-6</div>
+        </div>
+
+        <div class="text-center">
+          <div class="font-pixel-en text-xs sm:text-sm">COINS</div>
+          <div class="font-pixel-en text-xs sm:text-sm text-yellow-300 mt-1">
+            <span class="coin-anim">●</span> x<span id="hud-total-votes">00</span>
+          </div>
+        </div>
+
+        <!-- 右上角隱藏管理員開票彩蛋 -->
+        <div class="text-right relative">
+          <button id="secret-admin-btn" title="管理員秘密開票磚塊" class="font-pixel-en text-xs sm:text-sm cursor-pointer hover:text-yellow-300 focus:outline-none">
+            TIME <span class="inline-block bg-yellow-400 text-black border-2 border-black px-1 ml-1 text-[10px]">?</span>
+          </button>
+          <div id="hud-timer" class="font-pixel-en text-xs sm:text-sm text-yellow-300 mt-1">---</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主遊戲舞台 -->
+    <main class="w-full max-w-2xl mx-auto px-4 my-6 flex-grow flex flex-col justify-center">
+      
+      <!-- 載入中畫面 -->
+      <div id="loading-box" class="hidden mario-box p-8 text-center">
+        <div class="text-3xl mb-3 coin-anim">🍄</div>
+        <p id="loading-text" class="text-lg font-bold tracking-wider">傳送水管連線中...</p>
+        <p class="text-xs text-gray-500 mt-2 font-pixel-en">LOADING DATA...</p>
+      </div>
+
+      <!-- 視圖 1：建立投票頁面 -->
+      <section id="view-create" class="mario-box p-5 sm:p-6">
+        <div class="flex justify-between items-center mb-3">
+          <button type="button" onclick="backToPortfolio()" class="mario-btn bg-gray-100 px-2.5 py-1 text-xs font-bold">
+            ◀ 回作品集首頁
+          </button>
+          <span class="bg-red-600 text-white border-2 border-black px-2.5 py-0.5 text-xs font-bold">
+            STAGE 06
+          </span>
+        </div>
+
+        <div class="text-center mb-5">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">拍照二選一投票器</h1>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1">拍下 A / B 兩張照片，讓群組好友幫你做決定！</p>
+        </div>
+
+        <!-- 投票題目 -->
+        <div class="mb-4">
+          <label class="block font-bold text-sm mb-1">1. 關卡題目 (問大家什麼？)</label>
+          <input type="text" id="input-title" placeholder="例如：晚餐吃拉麵還是咖哩飯？" 
+            class="w-full border-4 border-black p-2.5 text-base focus:outline-none focus:bg-yellow-50" maxlength="40" />
+        </div>
+
+        <!-- 拍照區 A & B -->
+        <div class="mb-4">
+          <label class="block font-bold text-sm mb-2">2. 點擊問號方塊拍照 / 選圖 (自動 1:1 裁切)</label>
+          <div class="grid grid-cols-2 gap-4">
+            
+            <!-- 選項 A -->
+            <div>
+              <div class="text-center font-bold text-red-600 mb-1">OPTION A</div>
+              <label for="file-a" class="question-block aspect-square w-full flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+                <img id="preview-a" class="hidden w-full h-full object-cover" alt="選項A預覽" />
+                <div id="placeholder-a" class="text-center p-2">
+                  <div class="font-pixel-en text-3xl sm:text-4xl text-black drop-shadow-[2px_2px_0_#fff]">?</div>
+                  <div class="text-xs font-bold mt-2 bg-white/90 border-2 border-black px-2 py-0.5">點擊拍照 A</div>
+                </div>
+              </label>
+              <input type="file" id="file-a" accept="image/*" capture="environment" />
+            </div>
+
+            <!-- 選項 B -->
+            <div>
+              <div class="text-center font-bold text-green-700 mb-1">OPTION B</div>
+              <label for="file-b" class="question-block aspect-square w-full flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+                <img id="preview-b" class="hidden w-full h-full object-cover" alt="選項B預覽" />
+                <div id="placeholder-b" class="text-center p-2">
+                  <div class="font-pixel-en text-3xl sm:text-4xl text-black drop-shadow-[2px_2px_0_#fff]">?</div>
+                  <div class="text-xs font-bold mt-2 bg-white/90 border-2 border-black px-2 py-0.5">點擊拍照 B</div>
+                </div>
+              </label>
+              <input type="file" id="file-b" accept="image/*" capture="environment" />
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 截止時間設定 -->
+        <div class="mb-6">
+          <label class="block font-bold text-sm mb-1">3. 定時自動開票時間 (可選，預設 10 分鐘後)</label>
+          <div class="flex gap-2">
+            <input type="datetime-local" id="input-deadline" 
+              class="flex-1 border-4 border-black p-2 text-sm bg-white focus:outline-none focus:bg-yellow-50" />
+            <button type="button" id="btn-set-5min" class="mario-btn btn-yellow px-3 py-2 text-xs font-bold whitespace-nowrap">
+              +5分鐘
+            </button>
+          </div>
+        </div>
+
+        <!-- 送出建立按鈕 -->
+        <button id="btn-create-poll" class="mario-btn btn-green w-full py-3.5 text-lg font-bold tracking-wider">
+          ▶ 啟動水管！建立投票房間
+        </button>
+
+        <!-- 快速載入既有 Poll ID -->
+        <div class="mt-5 pt-4 border-t-2 border-dashed border-gray-300 text-center">
+          <p class="text-xs text-gray-500 mb-2">已有投票編號？輸入編號直接進入關卡：</p>
+          <div class="flex gap-2 max-w-xs mx-auto">
+            <input type="text" id="input-jump-id" placeholder="貼上 P17... 編號" class="flex-1 border-2 border-black px-2 py-1 text-xs" />
+            <button id="btn-jump-poll" class="mario-btn btn-yellow px-3 py-1 text-xs font-bold">GO!</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 視圖 2：投票與開票頁面 -->
+      <section id="view-vote" class="hidden mario-box p-5 sm:p-6">
+        
+        <div class="text-center mb-4">
+          <div id="vote-status-badge" class="inline-block bg-green-600 text-white border-2 border-black px-3 py-1 text-xs font-bold mb-2">
+            ● 投票進行中 (OPEN)
+          </div>
+          <h2 id="vote-title" class="text-xl sm:text-2xl font-bold break-words">載入題目中...</h2>
+          <p id="vote-countdown-text" class="text-xs sm:text-sm text-red-600 font-bold mt-1">計算截止時間...</p>
+        </div>
+
+        <!-- 選項 A 與 B 對決卡片 -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 mb-5">
+          
+          <!-- 卡片 A -->
+          <div id="card-a" class="mario-card-a p-2.5 sm:p-3 flex flex-col justify-between relative">
+            <div id="winner-crown-a" class="hidden absolute -top-5 left-1/2 -translate-x-1/2 bg-yellow-400 border-2 border-black px-2 py-0.5 text-xs font-bold whitespace-nowrap shadow">
+              👑 WINNER!
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="bg-red-600 text-white px-2 py-0.5 text-xs font-bold border border-black">A</span>
+                <span id="score-a" class="hidden font-pixel-en text-xs sm:text-sm font-bold text-red-700">0 票</span>
+              </div>
+              <div class="aspect-square w-full border-2 border-black bg-gray-200 overflow-hidden mb-2.5">
+                <img id="vote-img-a" src="" alt="選項A" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <div id="action-area-a">
+              <button onclick="castVote('A')" id="btn-vote-a" class="mario-btn btn-red w-full py-2.5 text-sm sm:text-base font-bold">
+                投給 A！
+              </button>
+            </div>
+            <div id="bar-area-a" class="hidden">
+              <div class="w-full h-5 bg-gray-200 border-2 border-black overflow-hidden">
+                <div id="bar-fill-a" class="h-full bg-red-600 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div id="pct-a" class="text-right font-pixel-en text-xs mt-1 font-bold">0%</div>
+            </div>
+          </div>
+
+          <!-- 卡片 B -->
+          <div id="card-b" class="mario-card-b p-2.5 sm:p-3 flex flex-col justify-between relative">
+            <div id="winner-crown-b" class="hidden absolute -top-5 left-1/2 -translate-x-1/2 bg-yellow-400 border-2 border-black px-2 py-0.5 text-xs font-bold whitespace-nowrap shadow">
+              👑 WINNER!
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="bg-green-600 text-white px-2 py-0.5 text-xs font-bold border border-black">B</span>
+                <span id="score-b" class="hidden font-pixel-en text-xs sm:text-sm font-bold text-green-700">0 票</span>
+              </div>
+              <div class="aspect-square w-full border-2 border-black bg-gray-200 overflow-hidden mb-2.5">
+                <img id="vote-img-b" src="" alt="選項B" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <div id="action-area-b">
+              <button onclick="castVote('B')" id="btn-vote-b" class="mario-btn btn-green w-full py-2.5 text-sm sm:text-base font-bold">
+                投給 B！
+              </button>
+            </div>
+            <div id="bar-area-b" class="hidden">
+              <div class="w-full h-5 bg-gray-200 border-2 border-black overflow-hidden">
+                <div id="bar-fill-b" class="h-full bg-green-600 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div id="pct-b" class="text-right font-pixel-en text-xs mt-1 font-bold">0%</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 分享網址與操作工具列 -->
+        <div class="bg-yellow-50 border-2 border-black p-3 mb-4">
+          <div class="text-xs font-bold mb-1">🔗 專屬分享連結 (傳到群組邀請投票)：</div>
+          <div class="flex gap-2">
+            <input type="text" id="share-url-input" readonly class="flex-1 bg-white border-2 border-black px-2 py-1 text-xs text-gray-700" />
+            <button id="btn-copy-link" class="mario-btn btn-yellow px-3 py-1 text-xs font-bold whitespace-nowrap">
+              複製連結
+            </button>
+          </div>
+          <div class="text-[11px] text-gray-500 mt-1">
+            專案編號：<span id="display-poll-id" class="font-bold text-black select-all"></span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <button type="button" onclick="backToPortfolio()" class="mario-btn bg-gray-100 px-3 py-2 text-xs font-bold">
+            ◀ 回作品集
+          </button>
+          <div class="flex gap-2">
+            <button id="btn-refresh-poll" class="mario-btn bg-white px-3 py-2 text-xs font-bold">
+              ↻ 重新整理票數
+            </button>
+            <button id="btn-back-create" class="mario-btn btn-yellow px-3 py-2 text-xs font-bold">
+              ＋ 建立新投票
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 底部紅磚地板 -->
+    <footer class="brick-floor"></footer>
+  </div>
+
+  <!-- 隱藏管理員開票彈窗 -->
+  <div id="admin-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+    <div class="mario-box max-w-sm w-full p-5 text-center">
+      <div class="text-2xl mb-2">⭐ 隱藏管理員密室 ⭐</div>
+      <p class="text-sm mb-4">你敲響了右上角的隱藏磚塊！是否要立即結束倒數並強制公布開票結果？</p>
+      <div class="flex gap-3 justify-center">
+        <button id="btn-confirm-reveal" class="mario-btn btn-red px-4 py-2 text-sm font-bold">
+          立即提前開票！
+        </button>
+        <button id="btn-close-modal" class="mario-btn bg-gray-200 px-4 py-2 text-sm font-bold">
+          取消
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 核心設定與狀態
+    // ==========================================
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxkqe90n-RSa90oMWqNDdUL-cvAExagJXaCxo_8JBvfXX1v3nFSkguoOc738R5_agON/exec";
+
+    let state = {
+      currentPollId: null,
+      pollData: null,
+      base64A: null,
+      base64B: null,
+      countdownInterval: null
+    };
+
+    const el = {
+      portfolioHome: document.getElementById('portfolio-home'),
+      stage6App: document.getElementById('stage6-app'),
+      loadingBox: document.getElementById('loading-box'),
+      loadingText: document.getElementById('loading-text'),
+      viewCreate: document.getElementById('view-create'),
+      viewVote: document.getElementById('view-vote'),
+      hudPollId: document.getElementById('hud-poll-id'),
+      hudTotalVotes: document.getElementById('hud-total-votes'),
+      hudTimer: document.getElementById('hud-timer'),
+      adminModal: document.getElementById('admin-modal')
+    };
+
+    // ==========================================
+    // 2. 場景切換：作品集主頁 <-> 第六關馬力歐投票器
+    // ==========================================
+    function enterStage6(pollIdToLoad = null) {
+      document.body.classList.remove('mode-y2k');
+      document.body.classList.add('mode-mario');
+      el.portfolioHome.classList.add('hidden');
+      el.stage6App.classList.remove('hidden');
+
+      if (pollIdToLoad) {
+        loadPoll(pollIdToLoad);
+      } else {
+        switchView('create');
+      }
+    }
+
+    function backToPortfolio() {
+      if (state.countdownInterval) clearInterval(state.countdownInterval);
+      state.currentPollId = null;
+      state.pollData = null;
+
+      try {
+        window.history.pushState({}, '', window.location.pathname);
+      } catch (e) {}
+
+      el.stage6App.classList.add('hidden');
+      el.portfolioHome.classList.remove('hidden');
+      document.body.classList.remove('mode-mario');
+      document.body.classList.add('mode-y2k');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setDefaultDeadline(10);
+      const urlParams = new URLSearchParams(window.location.search);
+      const pollParam = urlParams.get('poll');
+
+      // 若網址帶有 ?poll=P... 參數，直接進入第六關載入該投票
+      if (pollParam) {
+        enterStage6(pollParam);
+      }
+    });
+
+    function switchView(viewName) {
+      el.loadingBox.classList.add('hidden');
+      el.viewCreate.classList.add('hidden');
+      el.viewVote.classList.add('hidden');
+
+      if (viewName === 'loading') {
+        el.loadingBox.classList.remove('hidden');
+      } else if (viewName === 'create') {
+        el.viewCreate.classList.remove('hidden');
+        el.hudPollId.textContent = "WORLD 1-6";
+        el.hudTotalVotes.textContent = "00";
+        el.hudTimer.textContent = "---";
+        if (state.countdownInterval) clearInterval(state.countdownInterval);
+      } else if (viewName === 'vote') {
+        el.viewVote.classList.remove('hidden');
+      }
+    }
+
+    function showLoading(msg = "傳送水管連線中...") {
+      el.loadingText.textContent = msg;
+      switchView('loading');
+    }
+
+    function setDefaultDeadline(minutesToAdd) {
+      const now = new Date(Date.now() + minutesToAdd * 60000);
+      const tzOffset = now.getTimezoneOffset() * 60000;
+      const localISOTime = new Date(now - tzOffset).toISOString().slice(0, 16);
+      document.getElementById('input-deadline').value = localISOTime;
+    }
+
+    document.getElementById('btn-set-5min').addEventListener('click', () => setDefaultDeadline(5));
+
+    // ==========================================
+    // 3. 手機拍照與 Canvas 1:1 裁切壓縮 (800x800)
+    // ==========================================
+    function processImageToSquareBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const TARGET_SIZE = 800;
+            canvas.width = TARGET_SIZE;
+            canvas.height = TARGET_SIZE;
+            const ctx = canvas.getContext('2d');
+
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, TARGET_SIZE, TARGET_SIZE);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    ['a', 'b'].forEach(side => {
+      document.getElementById(`file-${side}`).addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const base64 = await processImageToSquareBase64(file);
+          if (side === 'a') state.base64A = base64;
+          if (side === 'b') state.base64B = base64;
+
+          const previewImg = document.getElementById(`preview-${side}`);
+          const placeholder = document.getElementById(`placeholder-${side}`);
+          previewImg.src = base64;
+          previewImg.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        } catch (err) {
+          alert('圖片處理失敗，請重新拍攝！');
+        }
+      });
+    });
+
+    // ==========================================
+    // 4. 建立投票 (POST action: "create")
+    // ==========================================
+    document.getElementById('btn-create-poll').addEventListener('click', async () => {
+      const title = document.getElementById('input-title').value.trim();
+      const deadlineRaw = document.getElementById('input-deadline').value;
+
+      if (!title) return alert('請輸入投票題目！');
+      if (!state.base64A || !state.base64B) return alert('請先拍好 A 與 B 兩張照片！');
+
+      const pollId = 'P' + Date.now();
+      const deadlineISO = deadlineRaw ? new Date(deadlineRaw).toISOString() : "";
+
+      showLoading("正在把照片塞進綠色水管上傳雲端...");
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'create',
+            pollId: pollId,
+            title: title,
+            imgA: state.base64A,
+            imgB: state.base64B,
+            deadline: deadlineISO
+          })
+        });
+
+        const result = await res.json();
+        if (result.success) {
+          try {
+            window.history.pushState({ poll: pollId }, '', window.location.pathname + '?poll=' + pollId);
+          } catch (e) {}
+          await loadPoll(pollId);
+        } else {
+          alert('建立失敗：' + (result.error || '未知錯誤'));
+          switchView('create');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('連線 GAS 發生錯誤，請檢查網路或 GAS 部署權限！');
+        switchView('create');
+      }
+    });
+
+    document.getElementById('btn-jump-poll').addEventListener('click', () => {
+      const jumpId = document.getElementById('input-jump-id').value.trim();
+      if (!jumpId) return alert('請輸入專案編號 (例如 P173...)');
+      loadPoll(jumpId);
+    });
+
+    // ==========================================
+    // 5. 讀取投票資料與渲染畫面 (GET ?poll=...)
+    // ==========================================
+    async function loadPoll(pollId) {
+      state.currentPollId = pollId;
+      showLoading("讀取關卡資訊中...");
+
+      try {
+        const res = await fetch(`${GAS_API_URL}?poll=${encodeURIComponent(pollId)}`);
+        const data = await res.json();
+
+        if (data.error) {
+          alert('找不到此投票：' + data.error);
+          switchView('create');
+          return;
+        }
+
+        state.pollData = data;
+        renderVoteView(data);
+        switchView('vote');
+      } catch (err) {
+        console.error(err);
+        alert('讀取投票失敗，請稍後再試！');
+        switchView('create');
+      }
+    }
+
+    function renderVoteView(data) {
+      el.hudPollId.textContent = data.id;
+      const totalVotes = (data.votesA || 0) + (data.votesB || 0);
+      el.hudTotalVotes.textContent = String(totalVotes).padStart(2, '0');
+
+      document.getElementById('vote-title').textContent = data.title;
+      document.getElementById('vote-img-a').src = data.imgA;
+      document.getElementById('vote-img-b').src = data.imgB;
+      document.getElementById('display-poll-id').textContent = data.id;
+
+      const baseUrl = window.location.href.split('?')[0];
+      document.getElementById('share-url-input').value = `${baseUrl}?poll=${data.id}`;
+
+      startCountdownAndCheckStatus(data);
+    }
+
+    function startCountdownAndCheckStatus(data) {
+      if (state.countdownInterval) clearInterval(state.countdownInterval);
+
+      const updateTick = () => {
+        const now = new Date();
+        const deadlineDate = data.deadline ? new Date(data.deadline) : null;
+        const isTimeUp = deadlineDate && (now >= deadlineDate);
+        const isRevealed = data.status === 'revealed' || isTimeUp;
+
+        if (isRevealed) {
+          if (state.countdownInterval) clearInterval(state.countdownInterval);
+          el.hudTimer.textContent = "000";
+          renderRevealedResults(data, isTimeUp && data.status !== 'revealed');
+        } else {
+          renderOpenVoting(data, deadlineDate, now);
+        }
+      };
+
+      updateTick();
+      state.countdownInterval = setInterval(updateTick, 1000);
+    }
+
+    function renderOpenVoting(data, deadlineDate, now) {
+      const badge = document.getElementById('vote-status-badge');
+      badge.textContent = "● 投票進行中 (票數保密中)";
+      badge.className = "inline-block bg-green-600 text-white border-2 border-black px-3 py-1 text-xs font-bold mb-2";
+
+      if (deadlineDate) {
+        const diffSec = Math.max(0, Math.floor((deadlineDate - now) / 1000));
+        const mins = Math.floor(diffSec / 60);
+        const secs = diffSec % 60;
+        el.hudTimer.textContent = String(diffSec).padStart(3, '0');
+        document.getElementById('vote-countdown-text').textContent = 
+          `⏳ 距離自動開票還有：${mins} 分 ${String(secs).padStart(2, '0')} 秒`;
+      } else {
+        el.hudTimer.textContent = "∞";
+        document.getElementById('vote-countdown-text').textContent = "無時間限制 (等待管理員手動開票)";
+      }
+
+      const votedChoice = localStorage.getItem(`voted_${data.id}`);
+      const btnA = document.getElementById('btn-vote-a');
+      const btnB = document.getElementById('btn-vote-b');
+
+      document.getElementById('action-area-a').classList.remove('hidden');
+      document.getElementById('action-area-b').classList.remove('hidden');
+      document.getElementById('bar-area-a').classList.add('hidden');
+      document.getElementById('bar-area-b').classList.add('hidden');
+      document.getElementById('score-a').classList.add('hidden');
+      document.getElementById('score-b').classList.add('hidden');
+      document.getElementById('winner-crown-a').classList.add('hidden');
+      document.getElementById('winner-crown-b').classList.add('hidden');
+
+      if (votedChoice) {
+        btnA.disabled = true;
+        btnB.disabled = true;
+        btnA.textContent = votedChoice === 'A' ? "✔ 已投給 A" : "已投票";
+        btnB.textContent = votedChoice === 'B' ? "✔ 已投給 B" : "已投票";
+      } else {
+        btnA.disabled = false;
+        btnB.disabled = false;
+        btnA.textContent = "投給 A！";
+        btnB.textContent = "投給 B！";
+      }
+    }
+
+    function renderRevealedResults(data, isAutoExpired) {
+      const badge = document.getElementById('vote-status-badge');
+      badge.textContent = isAutoExpired ? "🏁 時間到！自動開票結果" : "🏁 已開票公布結果";
+      badge.className = "inline-block bg-red-600 text-white border-2 border-black px-3 py-1 text-xs font-bold mb-2";
+      document.getElementById('vote-countdown-text').textContent = "投票已鎖定！最終戰績如下：";
+
+      const vA = Number(data.votesA || 0);
+      const vB = Number(data.votesB || 0);
+      const total = vA + vB;
+      const pctA = total === 0 ? 0 : Math.round((vA / total) * 100);
+      const pctB = total === 0 ? 0 : (100 - pctA);
+
+      document.getElementById('action-area-a').classList.add('hidden');
+      document.getElementById('action-area-b').classList.add('hidden');
+      document.getElementById('bar-area-a').classList.remove('hidden');
+      document.getElementById('bar-area-b').classList.remove('hidden');
+
+      const scoreA = document.getElementById('score-a');
+      const scoreB = document.getElementById('score-b');
+      scoreA.textContent = `${vA} 票`;
+      scoreB.textContent = `${vB} 票`;
+      scoreA.classList.remove('hidden');
+      scoreB.classList.remove('hidden');
+
+      document.getElementById('bar-fill-a').style.width = `${pctA}%`;
+      document.getElementById('bar-fill-b').style.width = `${pctB}%`;
+      document.getElementById('pct-a').textContent = `${pctA}%`;
+      document.getElementById('pct-b').textContent = `${pctB}%`;
+
+      document.getElementById('winner-crown-a').classList.add('hidden');
+      document.getElementById('winner-crown-b').classList.add('hidden');
+      if (vA > vB) {
+        document.getElementById('winner-crown-a').classList.remove('hidden');
+      } else if (vB > vA) {
+        document.getElementById('winner-crown-b').classList.remove('hidden');
+      }
+    }
+
+    // ==========================================
+    // 6. 進行投票 & 隱藏管理員開票
+    // ==========================================
+    async function castVote(choice) {
+      if (!state.currentPollId) return;
+      if (localStorage.getItem(`voted_${state.currentPollId}`)) {
+        return alert('你已經投過票囉！');
+      }
+
+      showLoading(`正在把金幣投給 ${choice} ...`);
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'vote',
+            pollId: state.currentPollId,
+            choice: choice
+          })
+        });
+
+        const result = await res.json();
+        if (result.success) {
+          localStorage.setItem(`voted_${state.currentPollId}`, choice);
+          await loadPoll(state.currentPollId);
+        } else {
+          alert('投票失敗：' + (result.error || '投票可能已截止'));
+          await loadPoll(state.currentPollId);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('投票連線失敗，請稍後再試！');
+        switchView('vote');
+      }
+    }
+
+    document.getElementById('secret-admin-btn').addEventListener('click', () => {
+      if (!state.currentPollId) {
+        alert('提示：進入投票房間後，點擊右上角「TIME ?」可喚出房主提前開票密室！');
+        return;
+      }
+      el.adminModal.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      el.adminModal.classList.add('hidden');
+    });
+
+    document.getElementById('btn-confirm-reveal').addEventListener('click', async () => {
+      el.adminModal.classList.add('hidden');
+      showLoading("房主敲響開票磚塊！結算中...");
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'reveal',
+            pollId: state.currentPollId
+          })
+        });
+
+        const result = await res.json();
+        if (result.success) {
+          await loadPoll(state.currentPollId);
+        } else {
+          alert('開票失敗，請重試！');
+          switchView('vote');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('連線錯誤，開票失敗！');
+        switchView('vote');
+      }
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const input = document.getElementById('share-url-input');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value).then(() => {
+        alert('✔ 專屬投票連結已複製！快傳到群組吧！');
+      }).catch(() => {
+        document.execCommand('copy');
+        alert('✔ 專屬投票連結已複製！');
+      });
+    });
+
+    document.getElementById('btn-refresh-poll').addEventListener('click', () => {
+      if (state.currentPollId) loadPoll(state.currentPollId);
+    });
+
+    document.getElementById('btn-back-create').addEventListener('click', () => {
+      try {
+        window.history.pushState({}, '', window.location.pathname);
+      } catch (e) {}
+      state.currentPollId = null;
+      state.pollData = null;
+      switchView('create');
+    });
+  </script>
 </body>
 </html>
